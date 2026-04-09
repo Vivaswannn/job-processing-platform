@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Processing Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+    header { background: #1e293b; padding: 16px 24px; border-bottom: 1px solid #334155; }
+    header h1 { font-size: 1.25rem; font-weight: 600; color: #f1f5f9; }
+    header span { font-size: 0.75rem; color: #64748b; margin-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 24px; }
+    .card { background: #1e293b; border-radius: 8px; padding: 20px; border: 1px solid #334155; }
+    .card h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 8px; }
+    .card .value { font-size: 2rem; font-weight: 700; }
+    .pending   { color: #60a5fa; }
+    .processing{ color: #fbbf24; }
+    .completed { color: #34d399; }
+    .failed    { color: #f87171; }
+    .cancelled { color: #94a3b8; }
+    .section { padding: 0 24px 24px; }
+    .section h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #f1f5f9; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+    th { text-align: left; padding: 10px 14px; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; border-bottom: 1px solid #334155; }
+    td { padding: 10px 14px; font-size: 0.875rem; border-bottom: 1px solid #1e293b; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-idle   { background: #1e40af22; color: #60a5fa; }
+    .badge-busy   { background: #92400e22; color: #fbbf24; }
+    .badge-dead   { background: #7f1d1d22; color: #f87171; }
+    #last-updated { padding: 8px 24px 24px; font-size: 0.75rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Job Processing Dashboard</h1>
+    <span id="last-updated">Loading...</span>
+  </header>
+
+  <div class="grid">
+    <div class="card"><h2>Pending</h2><div class="value pending" id="stat-pending">—</div></div>
+    <div class="card"><h2>Processing</h2><div class="value processing" id="stat-processing">—</div></div>
+    <div class="card"><h2>Completed</h2><div class="value completed" id="stat-completed">—</div></div>
+    <div class="card"><h2>Failed</h2><div class="value failed" id="stat-failed">—</div></div>
+    <div class="card"><h2>Completed (1h)</h2><div class="value completed" id="stat-completed-hour">—</div></div>
+    <div class="card"><h2>Failed (1h)</h2><div class="value failed" id="stat-failed-hour">—</div></div>
+  </div>
+
+  <div class="section">
+    <h2>Workers</h2>
+    <table>
+      <thead>
+        <tr><th>Worker ID</th><th>Status</th><th>Current Job</th><th>Last Heartbeat</th></tr>
+      </thead>
+      <tbody id="workers-table">
+        <tr><td colspan="4" style="color:#64748b">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
