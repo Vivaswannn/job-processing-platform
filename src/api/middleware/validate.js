@@ -1,0 +1,21 @@
+const Joi = require('joi');
+
+/**
+ * Returns an Express middleware that validates req.body against the given schema.
+ * Sends 400 with validation details if invalid.
+ */
+function validate(schema) {
+  return (req, res, next) => {
+    const { error, value } = schema.validate(req.body, { abortEarly: false, stripUnknown: true });
+    if (error) {
+      return res.status(400).json({
+        error: 'Validation failed',
+        details: error.details.map(d => d.message),
+      });
+    }
+    req.body = value;
+    next();
+  };
+}
+
+module.exports = { validate };
