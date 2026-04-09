@@ -6,9 +6,9 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "worker": "node src/worker/workerPool.js",
-    "test": "jest --runInBand",
-    "test:unit": "jest tests/unit --runInBand",
-    "test:integration": "jest tests/integration --runInBand"
+    "test": "jest --runInBand --forceExit",
+    "test:unit": "jest tests/unit --runInBand --forceExit",
+    "test:integration": "jest tests/integration --runInBand --forceExit"
   },
   "dependencies": {
     "bullmq": "^5.7.0",
