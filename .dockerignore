@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.local
+.dockerignore
+.vscode
+.idea
+*.log
+coverage/
+README.md
+docs/
