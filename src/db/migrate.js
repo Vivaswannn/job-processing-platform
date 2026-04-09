@@ -22,9 +22,14 @@ async function migrate() {
     if (rows.length > 0) continue;
 
     const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
-    await query(sql);
-    await query('INSERT INTO schema_migrations (filename) VALUES ($1)', [file]);
-    logger.info({ migration: file }, 'Migration applied');
+    try {
+      await query(sql);
+      await query('INSERT INTO schema_migrations (filename) VALUES ($1)', [file]);
+      logger.info({ migration: file }, 'Migration applied');
+    } catch (err) {
+      logger.error({ err, migration: file }, 'Migration failed');
+      throw new Error(`Migration ${file} failed: ${err.message}`);
+    }
   }
 }
 
